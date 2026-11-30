@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>API Documentation – First Java CRUD REST (Student 72995)</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #f9fafb; color: #1f2937; }
+    h1 { color: #1d4ed8; }
+    h2 { color: #374151; border-bottom: 2px solid #e5e7eb; padding-bottom: 6px; margin-top: 32px; }
+    .request { background: #1e293b; color: #e2e8f0; padding: 12px 16px; border-radius: 6px; font-family: monospace; font-size: 0.9rem; margin: 8px 0; }
+    .response { background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; padding: 12px 16px; font-family: monospace; font-size: 0.9rem; white-space: pre; margin: 8px 0; }
+    .response.error { background: #fef2f2; border-color: #fca5a5; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: bold; margin-right: 8px; }
+    .get { background: #dbeafe; color: #1d4ed8; }
+    .post { background: #dcfce7; color: #15803d; }
+    .put { background: #fef9c3; color: #854d0e; }
+    .del { background: #fee2e2; color: #b91c1c; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    th { background: #1d4ed8; color: white; padding: 8px 12px; text-align: left; }
+    td { border: 1px solid #e5e7eb; padding: 8px 12px; }
+    tr:nth-child(even) { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+
+<h1>First Java CRUD REST — API Documentation</h1>
+<p><strong>Student ID:</strong> 72995 (Umid Bulut Kurtulus)<br>
+<strong>Application:</strong> First Java CRUD REST<br>
+<strong>Version:</strong> 1.0.0<br>
+<strong>Base URL:</strong> http://localhost:8080</p>
+
+<h2>Endpoints</h2>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Status Code</th></tr>
+  <tr><td>GET</td><td>/api/customers</td><td>Get all customers</td><td>200</td></tr>
+  <tr><td>GET</td><td>/api/customers/{id}</td><td>Get by ID</td><td>200 / 404</td></tr>
+  <tr><td>POST</td><td>/api/customers</td><td>Create customer</td><td>201</td></tr>
+  <tr><td>PUT</td><td>/api/customers/{id}</td><td>Update customer</td><td>200 / 404</td></tr>
+  <tr><td>DELETE</td><td>/api/customers/{id}</td><td>Delete customer</td><td>204 / 404</td></tr>
+  <tr><td>GET</td><td>/api/customers?name=X</td><td>Filter by name</td><td>200</td></tr>
+  <tr><td>GET</td><td>/api/customers/statistics</td><td>Statistics (partner)</td><td>200</td></tr>
+  <tr><td>GET</td><td>/api/info</td><td>Application info</td><td>200</td></tr>
+</table>
+
+<h2>GET /api/info — Application Information</h2>
+<div class="request"><span class="badge get">GET</span> http://localhost:8080/api/info</div>
+<div class="response">{
+  "studentId": "72995",
+  "applicationName": "First Java CRUD REST",
+  "version": "1.0.0"
+}</div>
+
+<h2>GET /api/customers — Get All Customers</h2>
+<div class="request"><span class="badge get">GET</span> http://localhost:8080/api/customers</div>
+<div class="response">[
+  { "id": 1, "firstName": "Alice", "lastName": "Smith", "email": "alice@example.com" },
+  { "id": 2, "firstName": "Bob",   "lastName": "Jones", "email": "bob@example.com"   }
+]</div>
+
+<h2>GET /api/customers/{id} — Get Customer by ID</h2>
+<div class="request"><span class="badge get">GET</span> http://localhost:8080/api/customers/1</div>
+<div class="response">{
+  "id": 1,
+  "firstName": "Alice",
+  "lastName": "Smith",
+  "email": "alice@example.com"
+}</div>
+
+<h2>POST /api/customers — Create Customer (201 Created)</h2>
+<div class="request"><span class="badge post">POST</span> http://localhost:8080/api/customers
+Content-Type: application/json
+
+{ "firstName": "John", "lastName": "Doe", "email": "john@example.com" }</div>
+<div class="response">{
+  "id": 3,
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john@example.com"
+}</div>
+
+<h2>PUT /api/customers/{id} — Update Customer (200 OK)</h2>
+<div class="request"><span class="badge put">PUT</span> http://localhost:8080/api/customers/3
+Content-Type: application/json
+
+{ "firstName": "John", "lastName": "Smith", "email": "john.smith@example.com" }</div>
+<div class="response">{
+  "id": 3,
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "john.smith@example.com"
+}</div>
+
+<h2>DELETE /api/customers/{id} — Delete Customer (204 No Content)</h2>
+<div class="request"><span class="badge del">DELETE</span> http://localhost:8080/api/customers/3</div>
+<div class="response">HTTP 204 No Content — customer deleted successfully.</div>
+
+<h2>GET /api/customers?name=Alice — Filter by Name</h2>
+<div class="request"><span class="badge get">GET</span> http://localhost:8080/api/customers?name=Alice</div>
+<div class="response">[
+  { "id": 1, "firstName": "Alice", "lastName": "Smith", "email": "alice@example.com" }
+]</div>
+
+<h2>GET /api/customers/999 — 404 Not Found (Error Response)</h2>
+<div class="request"><span class="badge get">GET</span> http://localhost:8080/api/customers/999</div>
+<div class="response error">HTTP 404 Not Found — no customer with id 999.</div>
+
+<h2>POST /api/customers — 400 Bad Request (Missing firstName)</h2>
+<div class="request"><span class="badge post">POST</span> http://localhost:8080/api/customers
+Content-Type: application/json
+
+{ "lastName": "Doe", "email": "nodoc@example.com" }</div>
+<div class="response error">HTTP 400 Bad Request — firstName is required.</div>
+
+<h2>GET /api/customers/statistics — Partner Endpoint (200 OK)</h2>
+<p>Implemented by partner: student ID <strong>73454</strong> (Tughan Kurtulush) via Pull Request.</p>
+<div class="request"><span class="badge get">GET</span> http://localhost:8080/api/customers/statistics</div>
+<div class="response">{
+  "totalCustomers": 2,
+  "contributorStudentId": "73454"
+}</div>
+
+<h2>Pull Requests</h2>
+<ul>
+  <li>Pull request link to be added after the contribution is merged.</li>
+  <li>Pull request link to be added after the contribution is merged.</li>
+</ul>
+
+</body>
+</html>
